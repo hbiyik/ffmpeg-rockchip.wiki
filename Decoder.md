@@ -43,7 +43,7 @@ h264_rkmpp_decoder AVOptions:
 ### Test decoders
 The `-c:v h264_rkmpp -i INPUT` can be omitted since in FFmpeg 6.0 and up, `-hwaccel rkmpp` will pick up the required decoder automatically.
 
-* Decode but not copy-back. Without AFBC.
+* Decode but not copy-back. Without AFBC (ARM Frame Buffer Compression).
 ```shell
 ./ffmpeg -stream_loop -1 -hwaccel rkmpp -hwaccel_output_format drm_prime -i /path/to/any-h264-video.mp4 -an -sn -vframes 5000 -f null -
 ```
