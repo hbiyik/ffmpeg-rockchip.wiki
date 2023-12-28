@@ -1,7 +1,7 @@
 ## Filter
 
 ### Overview
-The pixel formats, resolutions, AFBC, etc. supported by RGA filter depend on the specific chip capabilities. This chapter uses RK3588 (RGA2E/RGA3) for demonstration.
+The pixel formats, resolutions, AFBC, etc. supported by RGA filter depend on the specific chip capabilities. This chapter uses RK3588 (RGA2-Enhance/RGA3) for demonstration.
 
 There are three available RGA filters.
 * `scale_rkrga`: for the very common use - scaling and pixel format conversion.
