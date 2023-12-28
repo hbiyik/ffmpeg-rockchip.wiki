@@ -1,7 +1,9 @@
 ## Filter
 
 ### Overview
-There are three RGA filters.
+The pixel formats, resolutions, AFBC, etc. supported by RGA filter depend on the specific chip capabilities. This chapter uses RK3588 (RGA2E/RGA3) for demonstration.
+
+There are three available RGA filters.
 * `scale_rkrga`: for the very common use - scaling and pixel format conversion.
 * `vpp_rkrga`: combine `scale_rkrga` with extra cropping and transposing features.
 * `overlay_rkrga`: blending one image onto another image. A common use is to overlay watermarks or subtitles.
