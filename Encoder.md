@@ -103,7 +103,7 @@ hevc_rkmpp_encoder AVOptions:
 
 * 1080p H.264, CQP rate control
 ```shell
-./ffmpeg -f lavfi -i testsrc2=s=1920x1080,format=nv12 -c:v hevc_rkmpp -qp_init 25 -profile:v main -level 4.1 -g:v 100 -vframes 5000 -y /tmp/tmp.mp4
+./ffmpeg -f lavfi -i testsrc2=s=1920x1080,format=nv12 -c:v hevc_rkmpp -qp_init 26 -profile:v main -level 4.1 -g:v 100 -vframes 5000 -y /tmp/tmp.mp4
 ```
 
 * 1080p H.264, CBR rate control
