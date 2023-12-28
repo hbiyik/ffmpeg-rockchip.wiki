@@ -2,6 +2,8 @@
 MPP supports most common video decoders, so we can use it, RGA filter, and MPP encoder to form a zero-copy transcoding pipeline.
 This can maximize transcoding efficiency, and if the hardware supports it, AFBC can be automatically enabled to increase speed.
 
+<img src="https://github.com/nyanmisaka/ffmpeg-rockchip/assets/14953024/69c58ae9-26f6-4eb4-8992-f7ff54aa0e8b" width="500">
+
 ### MPP decode + MPP encode (fastest)
 ```shell
 ./ffmpeg -hwaccel rkmpp -hwaccel_output_format drm_prime -afbc rga -i /path/to/any_4k_10bit_hevc.mkv -c:a copy -strict -2 \
