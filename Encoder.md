@@ -1,7 +1,7 @@
 ## Encoder
 
 ### Overview
-The codecs, profiles, levels, resolutions, FPS, AFBC, etc. supported by MPP encoders depend on the specific chip capabilities. This chapter uses RK3588 for demonstration.
+The codecs, profiles, levels, bitrates, resolutions, FPS, AFBC, etc. supported by MPP encoders depend on the specific chip capabilities. This chapter uses RK3588 for demonstration.
 ```
  V..... h264_rkmpp           Rockchip MPP (Media Process Platform) H264 encoder (codec h264)
  V..... hevc_rkmpp           Rockchip MPP (Media Process Platform) HEVC encoder (codec hevc)
