@@ -1,7 +1,7 @@
 ## Decoder
 
 ### Overview
-The formats, resolutions, FPS, AFBC, etc. supported by MPP decoders depend on the specific chip capabilities. This chapter uses RK3588 for demonstration.
+The codecs, resolutions, FPS, AFBC, etc. supported by MPP decoders depend on the specific chip capabilities. This chapter uses RK3588 for demonstration.
 ```
  V..... av1_rkmpp            Rockchip MPP (Media Process Platform) AV1 decoder (codec av1)
  V..... h263_rkmpp           Rockchip MPP (Media Process Platform) H263 decoder (codec h263)
