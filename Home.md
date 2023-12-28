@@ -9,3 +9,6 @@ This chapter briefly introduces you how to use the MPP encoder.
 
 ## [Filter](https://github.com/nyanmisaka/ffmpeg-rockchip/wiki/Filter)
 This chapter briefly introduces you how to use the RGA filter.
+
+## [Video Transcode](https://github.com/nyanmisaka/ffmpeg-rockchip/wiki/Video-Transcode)
+This section guides you how to quickly transcode your videos using MPP and RGA.
