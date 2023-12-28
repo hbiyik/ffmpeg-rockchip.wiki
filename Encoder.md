@@ -100,13 +100,35 @@ hevc_rkmpp_encoder AVOptions:
 ```
 
 ### Test encoders
+
+* 1080p H.264, CQP rate control
 ```shell
-# CBR rate ctrl
-./ffmpeg -f lavfi -i testsrc2=s=1920x1080,format=nv12 -c:v h264_rkmpp -b:v 4M -profile:v high -level 4.1 -g:v 100 -vframes 1000 -y /tmp/tmp.mp4
-
-# VBR rate ctrl
-./ffmpeg -f lavfi -i testsrc2=s=1920x1080,format=nv12 -c:v h264_rkmpp -b:v 4M -minrate 2M -maxrate 5M -profile:v high -level 4.1 -g:v 100 -vframes 1000 -y /tmp/tmp.mp4
-
-# CQP rate ctrl
-./ffmpeg -f lavfi -i testsrc2=s=1920x1080,format=nv12 -c:v hevc_rkmpp -qp_init 25 -profile:v main -level 4.1 -g:v 100 -vframes 1000 -y /tmp/tmp.mp4
+./ffmpeg -f lavfi -i testsrc2=s=1920x1080,format=nv12 -c:v hevc_rkmpp -qp_init 25 -profile:v main -level 4.1 -g:v 100 -vframes 5000 -y /tmp/tmp.mp4
 ```
+
+* 1080p H.264, CBR rate control
+```shell
+./ffmpeg -f lavfi -i testsrc2=s=1920x1080,format=nv12 -c:v h264_rkmpp -b:v 4M -profile:v high -level 4.1 -g:v 100 -vframes 5000 -y /tmp/tmp.mp4
+```
+
+* 1080p H.264, VBR rate control
+```shell
+./ffmpeg -f lavfi -i testsrc2=s=1920x1080,format=nv12 -c:v h264_rkmpp -b:v 4M -minrate 2M -maxrate 5M -profile:v high -level 4.1 -g:v 100 -vframes 5000 -y /tmp/tmp.mp4
+```
+<img src="https://github.com/nyanmisaka/ffmpeg-rockchip/assets/14953024/84ab6253-8609-4a61-bfd5-c47be59b8673" width="1000">
+
+---
+
+* 4K HEVC, VBR rate control
+```shell
+./ffmpeg -f lavfi -i testsrc2=s=3840x2160,format=nv12 -c:v hevc_rkmpp -b:v 15M -minrate 10M -maxrate 20M -profile:v main -level 5.1 -g:v 100 -vframes 5000 -y /tmp/tmp.mp4
+```
+<img src="https://github.com/nyanmisaka/ffmpeg-rockchip/assets/14953024/cefaccda-dad4-4d11-9321-e78936b62098" width="1000">
+
+---
+
+* 8K HEVC, VBR rate control
+```shell
+./ffmpeg -f lavfi -i testsrc2=s=7680x4320,format=nv12 -c:v hevc_rkmpp -b:v 30M -minrate 25M -maxrate 35M -profile:v main -level 6.1 -g:v 100 -vframes 2000 -y /tmp/tmp.mp4
+```
+<img src="https://github.com/nyanmisaka/ffmpeg-rockchip/assets/14953024/484d16e8-1a40-45c4-a093-84cb49b0ac7a" width="1000">
