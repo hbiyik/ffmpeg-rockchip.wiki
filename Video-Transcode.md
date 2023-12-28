@@ -5,14 +5,14 @@ This can maximize transcoding efficiency, and if the hardware supports it, AFBC 
 ### MPP decode + MPP encode (fastest)
 ```shell
 ./ffmpeg -hwaccel rkmpp -hwaccel_output_format drm_prime -afbc rga -i /path/to/any_4k_10bit_hevc.mkv -c:a copy -strict -2 \
--vf scale_rkrga=w=1920:h=1080=format=nv12:afbc=1 -c:v h264_rkmpp -rc_mode VBR -b:v 6M -maxrate 6M \
+-vf scale_rkrga=w=1920:h=1080:format=nv12:afbc=1 -c:v h264_rkmpp -rc_mode VBR -b:v 6M -maxrate 6M \
 -bufsize 12M -profile:v high -g:v 120 -y /path/to/1080p_h264_6M.mkv
 ```
 
 ### MPP decode + Software encode (requires `--enable-libx264`)
 ```shell
 ./ffmpeg -hwaccel rkmpp -hwaccel_output_format drm_prime -afbc rga -i /path/to/any_4k_10bit_hevc.mkv -c:a copy -strict -2 \
--vf scale_rkrga=w=1920:h=1080=format=nv12,hwmap=mode=read,format=nv12 -c:v libx264 -preset superfast -b:v 6M -maxrate 6M \
+-vf scale_rkrga=w=1920:h=1080:format=nv12,hwmap=mode=read,format=nv12 -c:v libx264 -preset superfast -b:v 6M -maxrate 6M \
 -bufsize 12M -profile:v high -g:v 120 -y /path/to/1080p_h264_6M.mkv
 ```
 
