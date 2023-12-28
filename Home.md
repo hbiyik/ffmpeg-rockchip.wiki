@@ -1,4 +1,4 @@
-## [Compailation](https://github.com/nyanmisaka/ffmpeg-rockchip/wiki/Compilation)
+## [Compilation](https://github.com/nyanmisaka/ffmpeg-rockchip/wiki/Compilation)
 This chapter guides you how to compile FFmpeg in this project.
 
 ## [Decoder](https://github.com/nyanmisaka/ffmpeg-rockchip/wiki/Decoder)
