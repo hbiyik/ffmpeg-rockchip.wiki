@@ -1,5 +1,5 @@
 ## [Compilation](https://github.com/nyanmisaka/ffmpeg-rockchip/wiki/Compilation)
-This chapter guides you how to compile FFmpeg in this project.
+This chapter guides you how to compile the FFmpeg-Rockchip in this project.
 
 ## [Decoder](https://github.com/nyanmisaka/ffmpeg-rockchip/wiki/Decoder)
 This chapter briefly introduces you how to use the MPP decoder.
