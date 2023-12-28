@@ -114,17 +114,27 @@ rgaoverlay AVOptions:
 # scale_rkrga (1080p -> 720p)
 ./ffmpeg -init_hw_device rkmpp=hw -filter_hw_device hw -f lavfi -i testsrc2=s=1920x1080,format=nv12 \
 -vf hwupload,scale_rkrga=w=1280:h=720:format=nv12 -c:v h264_rkmpp -b:v 4M -maxrate 4M -vframes 1000 -y /tmp/tmp.mp4
+```
+<img src="https://github.com/nyanmisaka/ffmpeg-rockchip/assets/14953024/9cd9eb1b-b490-4768-8ae0-9ba517275fe7" width="500">
 
+```shell
 # vpp_rkrga transposing (1080p landscape -> 720p, 90 degrees clockwise rotated)
 ./ffmpeg -init_hw_device rkmpp=hw -filter_hw_device hw -f lavfi -i testsrc2=s=1920x1080,format=nv12 \
 -vf hwupload,vpp_rkrga=w=1280:h=720:format=nv12:transpose=clock -c:v h264_rkmpp -b:v 4M -maxrate 4M -vframes 1000 -y /tmp/tmp.mp4
+```
+<img src="https://github.com/nyanmisaka/ffmpeg-rockchip/assets/14953024/6fc30842-f31a-4e4f-a6b4-39ae66e2c535" width="200">
 
+```shell
 # vpp_rkrga cropping (1080p -> selecting lower right quarter 540p region and upscaling to 720p)
 ./ffmpeg -init_hw_device rkmpp=hw -filter_hw_device hw -f lavfi -i testsrc2=s=1920x1080,format=nv12 \
 -vf hwupload,vpp_rkrga=cx=960:cy=540:cw=960:ch=540:w=1280:h=720:format=nv12 -c:v h264_rkmpp -b:v 4M -maxrate 4M -vframes 1000 -y /tmp/tmp.mp4
+```
+<img src="https://github.com/nyanmisaka/ffmpeg-rockchip/assets/14953024/30ad9f90-6b4e-481a-9f31-f16cf1e61345" width="500">
 
+```shell
 # overlay_rkrga (Put the 540p image on top of 1080p image and center it. The main image can be YUV or RGB, overlay image must be RGB)
 ./ffmpeg -init_hw_device rkmpp=hw -filter_hw_device hw -f lavfi -i color=c=cyan:s=1920x1080,format=nv12 -f lavfi -i testsrc2=s=960x540,format=bgra \
 -filter_complex "[0:v]hwupload[main];[1:v]hwupload[overlay];[main][overlay]overlay_rkrga=eof_action=pass:repeatlast=0:format=nv12:x=(W-w)/2:y=(H-h)/2" \
 -c:v h264_rkmpp -b:v 4M -maxrate 4M -vframes 1000 -y /tmp/tmp.mp4
 ```
+<img src="https://github.com/nyanmisaka/ffmpeg-rockchip/assets/14953024/313ae21d-953b-4554-bd3b-5fa7d4246f7d" width="500">
