@@ -1,7 +1,7 @@
 ## Filter
 
 ### Overview
-The pixel formats, resolutions, AFBC, pixels/cycle, scaling ratio, etc. supported by RGA filter depend on the specific chip capabilities. This chapter uses RK3588 ([RGA2-Enhance/RGA3](https://github.com/airockchip/librga/blob/main/docs/Rockchip_Developer_Guide_RGA_EN.md#introductions)) for demonstration.
+The pixel formats, resolutions, AFBC, pixels/cycle, scaling ratio, etc. supported by RGA filter depend on the specific chip capabilities. RGA2 or newer hardware is required by this project. This chapter uses RK3588 ([RGA2-Enhance/RGA3](https://github.com/airockchip/librga/blob/main/docs/Rockchip_Developer_Guide_RGA_EN.md#introductions)) for demonstration.
 
 There are three available RGA filters.
 * `scale_rkrga`: for the very common use - scaling and pixel format conversion.
