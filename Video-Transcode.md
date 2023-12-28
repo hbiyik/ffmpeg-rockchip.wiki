@@ -1,5 +1,5 @@
 ## Video Transcode
-MPP supports most common video decoders, so we can use it, RGA filter, and MPP encoder to form a zero-copy transcoding pipeline.
+MPP supports most common video decoders, so it can be used with RGA filter and MPP encoder to form a zero-copy transcoding pipeline.
 This can maximize transcoding efficiency, and if the hardware supports it, AFBC can be automatically enabled to increase speed.
 
 <img src="https://github.com/nyanmisaka/ffmpeg-rockchip/assets/14953024/69c58ae9-26f6-4eb4-8992-f7ff54aa0e8b" width="500">
