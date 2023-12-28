@@ -42,16 +42,30 @@ h264_rkmpp_decoder AVOptions:
 
 ### Test decoders
 The `-c:v h264_rkmpp -i INPUT` can be omitted since in FFmpeg 6.0 and up, `-hwaccel rkmpp` will pick up the required decoder automatically.
+
+* Decode but not copy-back. Without AFBC.
 ```shell
-# Decode but not copy-back. Without AFBC.
 ./ffmpeg -stream_loop -1 -hwaccel rkmpp -hwaccel_output_format drm_prime -i /path/to/any-h264-video.mp4 -an -sn -vframes 5000 -f null -
+```
+<img src="https://github.com/nyanmisaka/ffmpeg-rockchip/assets/14953024/8335167b-3b58-40f8-95e3-7a7349e8fe43" width="1000">
 
-# Decode and copy-back. Without AFBC. (AFBC cannot be used with copy-back or `hwdownload` filter)
+---
+
+* Decode and copy-back. Without AFBC. (AFBC cannot be used with copy-back or `hwdownload` filter)
+```shell
 ./ffmpeg -stream_loop -1 -hwaccel rkmpp -i /path/to/any-h264-video.mp4 -an -sn -vframes 5000 -f null -
+```
+<img src="https://github.com/nyanmisaka/ffmpeg-rockchip/assets/14953024/dc948da9-f7f3-4472-8188-c1f1bfaf88d9" width="1000">
 
-# Decode but not copy-back. With AFBC.
+---
+
+* Decode but not copy-back. With AFBC.
+```shell
 ./ffmpeg -stream_loop -1 -hwaccel rkmpp -hwaccel_output_format drm_prime -afbc 1 -i /path/to/any-h264-video.mp4 -an -sn -vframes 5000 -f null -
+```
 
-# Decode but not copy-back. With AFBC if RGA3 is available.
+* Decode but not copy-back. With AFBC if RGA3 is available.
+```shell
 ./ffmpeg -stream_loop -1 -hwaccel rkmpp -hwaccel_output_format drm_prime -afbc rga -i /path/to/any-h264-video.mp4 -an -sn -vframes 5000 -f null -
 ```
+<img src="https://github.com/nyanmisaka/ffmpeg-rockchip/assets/14953024/e2a19eee-3236-4322-8d87-bc72f51871ae" width="1000">
