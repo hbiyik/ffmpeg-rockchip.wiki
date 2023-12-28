@@ -44,14 +44,14 @@ h264_rkmpp_decoder AVOptions:
 The `-c:v h264_rkmpp -i INPUT` can be omitted since in FFmpeg 6.0 and up, `-hwaccel rkmpp` will pick up the required decoder automatically.
 ```shell
 # Decode but not copy-back. Without AFBC.
-./ffmpeg -hwaccel rkmpp -hwaccel_output_format drm_prime -i /path/to/any-h264-video.mp4 -an -sn -vframes 5000 -f null -
+./ffmpeg -stream_loop -1 -hwaccel rkmpp -hwaccel_output_format drm_prime -i /path/to/any-h264-video.mp4 -an -sn -vframes 5000 -f null -
 
 # Decode and copy-back. Without AFBC. (AFBC cannot be used with copy-back or `hwdownload` filter)
-./ffmpeg -hwaccel rkmpp -i /path/to/any-h264-video.mp4 -an -sn -vframes 5000 -f null -
+./ffmpeg -stream_loop -1 -hwaccel rkmpp -i /path/to/any-h264-video.mp4 -an -sn -vframes 5000 -f null -
 
 # Decode but not copy-back. With AFBC.
-./ffmpeg -hwaccel rkmpp -hwaccel_output_format drm_prime -afbc 1 -i /path/to/any-h264-video.mp4 -an -sn -vframes 5000 -f null -
+./ffmpeg -stream_loop -1 -hwaccel rkmpp -hwaccel_output_format drm_prime -afbc 1 -i /path/to/any-h264-video.mp4 -an -sn -vframes 5000 -f null -
 
 # Decode but not copy-back. With AFBC if RGA3 is available.
-./ffmpeg -hwaccel rkmpp -hwaccel_output_format drm_prime -afbc rga -i /path/to/any-h264-video.mp4 -an -sn -vframes 5000 -f null -
+./ffmpeg -stream_loop -1 -hwaccel rkmpp -hwaccel_output_format drm_prime -afbc rga -i /path/to/any-h264-video.mp4 -an -sn -vframes 5000 -f null -
 ```
