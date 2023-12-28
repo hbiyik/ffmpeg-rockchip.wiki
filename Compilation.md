@@ -3,7 +3,11 @@
 You are free to refer to any FFmpeg compilation tutorial targeting Linux ARM/ARM64.
 The official tutorial is always recommended. https://trac.ffmpeg.org/wiki/CompilationGuide#Linux
 
-The FFmpeg `./configure ...` parameters are determined by personal needs. However, the following parameters **MUST** be additionally added to enable all functions of this project. `--enable-gpl --enable-version3 --enable-libdrm --enable-rkmpp --enable-rkrga`
+The FFmpeg `./configure ...` parameters are determined by personal needs. However, the following parameters **MUST** be additionally added to enable all functions of this project.
+
+```shell
+--enable-gpl --enable-version3 --enable-libdrm --enable-rkmpp --enable-rkrga
+```
 
 ### Examples
 Assumed that all the essential libs and toolchains are installed, such as `git,meson,cmake,pkg-config,gcc,libdrm-dev`,etc...
